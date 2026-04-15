@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>💀 KEN-PRIME AI | MERQ DARAH</title>
+    <style>
+        /* ========== GLOBAL RESET & STYLE ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Courier New', 'Fira Code', 'Consolas', monospace;
+        }
+
+        body {
+            background: #050505;
+            min-height: 100vh;
+            overflow: hidden;
+            position: fixed;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* ========== LAYER 1: LOGIN SCREEN ========== */
+        #loginScreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, #0a0a0f 0%, #000000 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+
+        #loginScreen.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .login-box {
+            background: rgba(0, 0, 0, 0.85);
+            border: 2px solid #ff0000;
+            border-radius: 12px;
+            padding: 35px 40px;
+            width: 420px;
+            max-width: 90%;
+            box-shadow: 0 0 60px rgba(255, 0, 0, 0.4), inset 0 0 20px rgba(255, 0, 0, 0.1);
+            animation: borderPulse 2.5s infinite;
+            backdrop-filter: blur(5px);
+        }
+
+        @keyframes borderPulse {
+            0%, 100% { border-color: #ff0000; box-shadow: 0 0 40px rgba(255, 0, 0, 0.3), inset 0 0 15px rgba(255, 0, 0, 0.1); }
+            50% { border-color: #ff4444; box-shadow: 0 0 70px rgba(255, 0, 0, 0.6), inset 0 0 25px rgba(255, 0, 0, 0.2); }
+        }
+
+        .login-ascii {
+            color: #ff0000;
+            text-align: center;
+            font-size: 10px;
+            line-height: 1.4;
+            margin-bottom: 25px;
+            text-shadow: 0 0 8px #ff0000;
+            letter-spacing: 1px;
+        }
+
+        .login-title {
+            color: #ff0000;
+            text-align: center;
+            font-size: 26px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            letter-spacing: 4px;
+            text-shadow: 0 0 15px #ff0000;
+        }
+
+        .login-sub {
+            color: #ff8888;
+            text-align: center;
+            font-size: 11px;
+            margin-bottom: 30px;
+            letter-spacing: 3px;
+            border-bottom: 1px solid #ff000033;
+            padding-bottom: 15px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-label {
+            color: #00ff00;
+            font-size: 12px;
+            margin-bottom: 5px;
+            display: block;
+            letter-spacing: 1px;
+        }
+
+        .login-input {
+            width: 100%;
+            padding: 14px 15px;
+            background: #0a0a0a;
+            border: 1.5px solid #333;
+            color: #00ff00;
+            font-size: 15px;
+            outline: none;
+            transition: all 0.3s;
+            border-radius: 6px;
+        }
+
+        .login-input:focus {
+            border-color: #ff0000;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.4);
+            background: #000;
+        }
+
+        .login-input::placeholder {
+            color: #444;
+            font-size: 13px;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: #ff0000;
+            color: white;
+            border: none;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            letter-spacing: 3px;
+            margin-top: 15px;
+            border-radius: 6px;
+            text-transform: uppercase;
+            box-shadow: 0 0 20px #ff000066;
+        }
+
+        .login-btn:hover {
+            background: #cc0000;
+            box-shadow: 0 0 35px #ff0000;
+            transform: scale(1.02);
+        }
+
+        .login-error {
+            color: #ff5555;
+            text-align: center;
+            font-size: 13px;
+            min-height: 20px;
+            margin-top: 15px;
+        }
+
+        .login-footer {
+            color: #555;
+            text-align: center;
+            font-size: 9px;
+            margin-top: 25px;
+            letter-spacing: 2px;
+        }
+
+        /* ========== LAYER 2: STARTUP ANIMATION ========== */
+        #startupOverlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            z-index: 8888;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        #startupOverlay.active {
+            display: flex;
+        }
+
+        .startup-glitch {
+            color: #00ff00;
+            font-size: 18px;
+            letter-spacing: 3px;
+            margin-bottom: 30px;
+            text-shadow: 0 0 15px #00ff00;
+            animation: glitch 0.3s infinite;
+        }
+
+        @keyframes glitch {
+            0%, 100% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+        }
+
+        .progress-container {
+            width: 350px;
+            height: 3px;
+            background: #111;
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #00ff00, #ff0000, #00ff00);
+            box-shadow: 0 0 25px #00ff00;
+            animation: progressLoad 2.2s ease-in-out forwards;
+        }
+
+        @keyframes progressLoad {
+            0% { width: 0%; }
+            15% { width: 20%; }
+            30% { width: 35%; }
+            45% { width: 50%; }
+            60% { width: 70%; }
+            80% { width: 85%; }
+            100% { width: 100%; }
+        }
+
+        .startup-status {
+            color: #00aa00;
+            font-size: 13px;
+            min-height: 20px;
+            margin-top: 10px;
+            letter-spacing: 1px;
+        }
+
+        /* ========== LAYER 3: MAIN APP ========== */
+        #mainApp {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: none;
+            background: #050508;
+        }
+
+        #mainApp.active {
+            display: flex;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 300px;
+            background: #020205;
+            border-right: 1px solid #ff000044;
+            display: flex;
+            flex-direction: column;
+            padding: 25px 0;
+            box-shadow: 8px 0 30px rgba(0, 0, 0, 0.8);
+            overflow-y: auto;
+        }
+
+        .sidebar-header {
+            padding: 0 20px 20px;
+            border-bottom: 1px solid #333;
+        }
+
+        .sidebar-title {
+            color: #ff0000;
+            font-size: 20px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            text-shadow: 0 0 12px #ff0000;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .sidebar-sub {
+            color: #666;
+            font-size: 10px;
+            margin-top: 5px;
+            letter-spacing: 2px;
+        }
+
+        .model-section {
+            padding: 25px 15px;
+            flex: 1;
+        }
+
+        .model-label {
+            color: #ff8888;
+            font-size: 13px;
+            margin-bottom: 18px;
+            letter-spacing: 2px;
+            padding-left: 5px;
+        }
+
+        .model-btn {
+            width: 100%;
+            padding: 14px 15px;
+            margin-bottom: 8px;
+            background: #0a0a0f;
+            border: 1px solid #2a2a2a;
+            color: #ccc;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 12px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .model-btn:hover {
+            background: #1a1a2a;
+            border-color: #ff0000;
+        }
+
+        .model-btn.active {
+            background: #ff000022;
+            color: white;
+            border-color: #ff0000;
+            box-shadow: 0 0 20px #ff000044;
+            border-left: 4px solid #ff0000;
+        }
+
+        .model-badge {
+            color: #00ff00;
+            font-size: 10px;
+            background: #00ff0011;
+            padding: 3px 8px;
+            border-radius: 4px;
+            border: 1px solid #00ff0044;
+        }
+
+        .sidebar-footer {
+            padding: 20px;
+            border-top: 1px solid #333;
+        }
+
+        .user-badge {
+            color: #00ff00;
+            font-size: 13px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logout-btn {
+            width: 100%;
+            padding: 10px;
+            background: transparent;
+            border: 1px solid #ff000088;
+            color: #ff0000;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 12px;
+            border-radius: 4px;
+            letter-spacing: 2px;
+        }
+
+        .logout-btn:hover {
+            background: #ff0000;
+            color: white;
+            box-shadow: 0 0 20px #ff0000;
+        }
+
+        /* Chat Area */
+        .chat-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: #08080c;
+        }
+
+        .chat-header {
+            padding: 20px 30px;
+            border-bottom: 1px solid #333;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #020205;
+        }
+
+        .chat-header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .chat-title {
+            color: #ff0000;
+            font-size: 16px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .chat-model-badge {
+            color: #00ff00;
+            font-size: 12px;
+            background: #00ff0011;
+            padding: 5px 12px;
+            border-radius: 20px;
+            border: 1px solid #00ff0044;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .header-btn {
+            padding: 8px 16px;
+            background: transparent;
+            border: 1px solid #444;
+            color: #aaa;
+            cursor: pointer;
+            font-size: 12px;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+
+        .header-btn:hover {
+            border-color: #ff0000;
+            color: #ff0000;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 25px 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .message {
+            display: flex;
+            animation: msgFadeIn 0.3s ease;
+        }
+
+        @keyframes msgFadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message.user {
+            justify-content: flex-end;
+        }
+
+        .message-content {
+            max-width: 75%;
+            padding: 14px 20px;
+            border-radius: 12px;
+            word-wrap: break-word;
+            line-height: 1.6;
+            font-size: 14px;
+            position: relative;
+        }
+
+        .message.user .message-content {
+            background: linear-gradient(135deg, #0a2a0a, #051005);
+            border: 1px solid #00ff0066;
+            color: #e0ffe0;
+            border-bottom-right-radius: 4px;
+        }
+
+        .message.assistant .message-content {
+            background: linear-gradient(135deg, #1a0a0a, #0a0505);
+            border: 1px solid #ff000066;
+            color: #ffdddd;
+            border-bottom-left-radius: 4px;
+        }
+
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 11px;
+            color: #888;
+        }
+
+        .msg-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .msg-action-btn {
+            background: none;
+            border: none;
+            color: #666;
+            cursor: pointer;
+            font-size: 13px;
+            padding: 2px 6px;
+            transition: all 0.2s;
+        }
+
+        .msg-action-btn:hover {
+            color: #00ff00;
+            transform: scale(1.1);
+        }
+
+        .typing-indicator {
+            color: #666;
+            padding: 12px 20px;
+            font-style: italic;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .typing-dots {
+            display: flex;
+            gap: 4px;
+        }
+
+        .typing-dots span {
+            width: 6px;
+            height: 6px;
+            background: #ff0000;
+            border-radius: 50%;
+            animation: dotPulse 1.4s infinite;
+        }
+
+        .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes dotPulse {
+            0%, 60%, 100% { transform: scale(1); opacity: 0.5; }
+            30% { transform: scale(1.3); opacity: 1; background: #00ff00; }
+        }
+
+        /* Input Area */
+        .chat-input-area {
+            padding: 20px 30px;
+            border-top: 1px solid #333;
+            background: #020205;
+            display: flex;
+            gap: 15px;
+            align-items: flex-end;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 14px 18px;
+            background: #0a0a0f;
+            border: 1.5px solid #333;
+            color: #fff;
+            font-size: 14px;
+            resize: none;
+            outline: none;
+            min-height: 50px;
+            max-height: 180px;
+            border-radius: 10px;
+            transition: all 0.2s;
+            line-height: 1.5;
+        }
+
+        .chat-input:focus {
+            border-color: #ff0000;
+            box-shadow: 0 0 20px #ff000033;
+        }
+
+        .send-btn {
+            padding: 14px 30px;
+            background: #ff0000;
+            color: white;
+            border: none;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+            border-radius: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            box-shadow: 0 0 20px #ff000066;
+        }
+
+        .send-btn:hover:not(:disabled) {
+            background: #cc0000;
+            box-shadow: 0 0 35px #ff0000;
+            transform: scale(1.02);
+        }
+
+        .send-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        /* Code blocks */
+        pre {
+            background: #000;
+            padding: 14px;
+            border-radius: 8px;
+            overflow-x: auto;
+            border: 1px solid #333;
+            margin: 12px 0;
+        }
+
+        code {
+            font-family: 'Courier New', monospace;
+            color: #00ff00;
+            font-size: 13px;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #050508; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #ff0000; }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .sidebar { width: 250px; }
+            .chat-messages { padding: 15px; }
+            .message-content { max-width: 90%; }
+            .chat-input-area { padding: 15px; }
+        }
+
+        @media (max-width: 600px) {
+            #mainApp { flex-direction: column; }
+            .sidebar { 
+                width: 100%; 
+                max-height: 200px; 
+                border-right: none; 
+                border-bottom: 1px solid #ff000044;
+                padding: 10px 0;
+            }
+            .model-section { padding: 10px; }
+            .model-btn { padding: 8px; font-size: 11px; }
+            .sidebar-footer { padding: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ==================== LOGIN SCREEN ==================== -->
+<div id="loginScreen">
+    <div class="login-box">
+        <div class="login-ascii">
+            ╔══════════════════════════════════════════╗<br>
+            ║  ██╗  ██╗███████╗███╗   ██╗              ║<br>
+            ║  ██║ ██╔╝██╔════╝████╗  ██║              ║<br>
+            ║  █████╔╝ █████╗  ██╔██╗ ██║              ║<br>
+            ║  ██╔═██╗ ██╔══╝  ██║╚██╗██║              ║<br>
+            ║  ██║  ██╗███████╗██║ ╚████║              ║<br>
+            ║  ╚═╝  ╚═╝╚══════╝╚═╝  ╚═══╝              ║<br>
+            ║  ██████╗ ██████╗ ██╗███╗   ███╗███████╗  ║<br>
+            ║  ██╔══██╗██╔══██╗██║████╗ ████║██╔════╝  ║<br>
+            ║  ██████╔╝██████╔╝██║██╔████╔██║█████╗    ║<br>
+            ║  ██╔═══╝ ██╔══██╗██║██║╚██╔╝██║██╔══╝    ║<br>
+            ║  ██║     ██║  ██║██║██║ ╚═╝ ██║███████╗  ║<br>
+            ║  ╚═╝     ╚═╝  ╚═╝╚═╝╚═╝     ╚═╝╚══════╝  ║<br>
+            ╚══════════════════════════════════════════╝
+        </div>
+        <div class="login-title">⚔️ MERQ DARAH ⚔️</div>
+        <div class="login-sub">AKSES TERBATAS - OWNER ONLY</div>
+        
+        <div class="input-group">
+            <label class="input-label">👤 USERNAME</label>
+            <input type="text" id="loginUsername" class="login-input" placeholder="Masukkan username" autocomplete="off" value="KEN-PRIME">
+        </div>
+        
+        <div class="input-group">
+            <label class="input-label">🔐 PASSWORD</label>
+            <input type="password" id="loginPassword" class="login-input" placeholder="••••••••" autocomplete="off" value="admin">
+        </div>
+        
+        <button class="login-btn" onclick="handleLogin()">▶ MASUK</button>
+        <div id="loginError" class="login-error"></div>
+        <div class="login-footer">💀 KEN-PRIME SYSTEM | TERHUBUNG: MERQ DARAH 💀</div>
+    </div>
+</div>
+
+<!-- ==================== STARTUP OVERLAY ==================== -->
+<div id="startupOverlay">
+    <div class="startup-glitch" id="glitchText">⚡ INISIALISASI KEN-PRIME ⚡</div>
+    <div class="progress-container">
+        <div class="progress-bar"></div>
+    </div>
+    <div class="startup-status" id="startupStatus"></div>
+</div>
+
+<!-- ==================== MAIN APPLICATION ==================== -->
+<div id="mainApp">
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-title">
+                <span>💀</span> KEN-PRIME
+            </div>
+            <div class="sidebar-sub">MERQ DARAH // FULL POWER</div>
+        </div>
+        
+        <div class="model-section">
+            <div class="model-label">🔴 PREMIUM AI MODELS</div>
+            
+            <button class="model-btn active" data-model="1" onclick="switchModel('1')">
+                <span>🦙 Llama 3.3 70B</span>
+                <span class="model-badge">70B</span>
+            </button>
+            
+            <button class="model-btn" data-model="2" onclick="switchModel('2')">
+                <span>🐋 DeepSeek R1 Qwen</span>
+                <span class="model-badge">32B</span>
+            </button>
+            
+            <button class="model-btn" data-model="3" onclick="switchModel('3')">
+                <span>🧠 GLM5 Reasoning</span>
+                <span class="model-badge">Large</span>
+            </button>
+            
+            <button class="model-btn" data-model="4" onclick="switchModel('4')">
+                <span>🌙 Kimi K2.5</span>
+                <span class="model-badge">Moonshot</span>
+            </button>
+            
+            <button class="model-btn" data-model="5" onclick="switchModel('5')">
+                <span>⚡ MiniMax M2.7</span>
+                <span class="model-badge">230B</span>
+            </button>
+        </div>
+        
+        <div class="sidebar-footer">
+            <div class="user-badge">
+                <span>👑</span> OWNER: <span id="currentUserDisplay">KEN-PRIME</span>
+            </div>
+            <button class="logout-btn" onclick="handleLogout()">🚪 LOGOUT SYSTEM</button>
+        </div>
+    </div>
+    
+    <!-- Chat Area -->
+    <div class="chat-area">
+        <div class="chat-header">
+            <div class="chat-header-left">
+                <span class="chat-title">💬 TERMINAL CHAT</span>
+                <span class="chat-model-badge" id="currentModelDisplay">Llama 3.3 70B</span>
+            </div>
+            <div class="header-actions">
+                <button class="header-btn" onclick="clearChat()">🗑️ CLEAR</button>
+                <button class="header-btn" onclick="exportChat()">📤 EXPORT</button>
+            </div>
+        </div>
+        
+        <div class="chat-messages" id="chatMessagesContainer">
+            <!-- Dynamic messages -->
+        </div>
+        
+        <div class="chat-input-area">
+            <textarea 
+                id="chatInput" 
+                class="chat-input" 
+                placeholder="Ketik perintah atau pertanyaan..." 
+                rows="1"
+                onkeydown="handleInputKeydown(event)"
+            ></textarea>
+            <button class="send-btn" id="sendButton" onclick="sendMessage()">▶ KIRIM</button>
+        </div>
+    </div>
+</div>
+
+<script>
+// ============================================================================
+// KEN-PRIME AI CHATBOT - PRIVATE REPO VERSION
+// API KEY NVIDIA TERTANAM - AMAN DI PRIVATE REPO
+// ============================================================================
+
+// ---------- KONFIGURASI MUTLAK ----------
+const CONFIG = {
+    OWNER_USER: 'KEN-PRIME',
+    OWNER_PASS: 'admin',
+    API_KEY: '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',
+    API_URL: 'https://integrate.api.nvidia.com/v1/chat/completions'
+};
+
+const MODELS = {
+    '1': { name: 'Llama 3.3 70B', model: 'meta/llama-3.3-70b-instruct' },
+    '2': { name: 'DeepSeek R1 Qwen 32B', model: 'deepseek-ai/deepseek-r1-distill-qwen-32b' },
+    '3': { name: 'GLM5 Large Reasoning', model: 'z-ai/glm5-large-reasoning' },
+    '4': { name: 'Kimi K2.5', model: 'moonshotai/kimi-k2.5' },
+    '5': { name: 'MiniMax M2.7 230B', model: 'minimaxai/minimax-m2.7-230b' }
+};
+
+// ---------- STATE GLOBAL ----------
+let currentModel = '1';
+let conversationHistory = [];
+let isGenerating = false;
+
+// ---------- INITIALIZATION ----------
+document.addEventListener('DOMContentLoaded', () => {
+    const loggedIn = sessionStorage.getItem('kenprime_authenticated');
+    if (loggedIn === 'true') {
+        document.getElementById('loginScreen').classList.add('hidden');
+        startStartupSequence();
+    }
+    
+    document.getElementById('loginPassword').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') handleLogin();
+    });
+    document.getElementById('loginUsername').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') handleLogin();
+    });
+});
+
+// ---------- LOGIN HANDLER ----------
+function handleLogin() {
+    const username = document.getElementById('loginUsername').value.trim();
+    const password = document.getElementById('loginPassword').value;
+    const errorDiv = document.getElementById('loginError');
+    
+    if (username === CONFIG.OWNER_USER && password === CONFIG.OWNER_PASS) {
+        errorDiv.textContent = '';
+        sessionStorage.setItem('kenprime_authenticated', 'true');
+        document.getElementById('loginScreen').classList.add('hidden');
+        startStartupSequence();
+    } else {
+        errorDiv.textContent = '❌ AKSES DITOLAK! Verifikasi gagal.';
+        document.getElementById('loginPassword').value = '';
+    }
+}
+
+// ---------- STARTUP ANIMATION ----------
+function startStartupSequence() {
+    const overlay = document.getElementById('startupOverlay');
+    const glitchText = document.getElementById('glitchText');
+    const statusEl = document.getElementById('startupStatus');
+    
+    overlay.classList.add('active');
+    
+    const messages = [
+        '⚡ MEMBANGUN KONEKSI MERQ DARAH...',
+        '🔥 VERIFIKASI TOKEN OWNER...',
+        '💀 LOADING MODEL AI PREMIUM...',
+        '🩸 MENGAMBIL ALIH KENDALI SISTEM...',
+        '☠️ KEN-PRIME SIAP BEROPERASI'
+    ];
+    
+    let idx = 0;
+    const interval = setInterval(() => {
+        if (idx < messages.length) {
+            statusEl.textContent = messages[idx];
+            idx++;
+        } else {
+            clearInterval(interval);
+        }
+    }, 400);
+    
+    const glitchChars = ['⚡', '💀', '🔥', '⚔️', '🩸'];
+    let glitchIdx = 0;
+    const glitchInterval = setInterval(() => {
+        glitchText.textContent = `${glitchChars[glitchIdx % glitchChars.length]} KEN-PRIME INIT ${glitchChars[(glitchIdx+1) % glitchChars.length]}`;
+        glitchIdx++;
+    }, 150);
+    
+    setTimeout(() => {
+        clearInterval(glitchInterval);
+        clearInterval(interval);
+        overlay.classList.remove('active');
+        initializeMainApp();
+    }, 2400);
+}
+
+// ---------- INITIALIZE MAIN APP ----------
+function initializeMainApp() {
+    document.getElementById('mainApp').classList.add('active');
+    document.getElementById('currentUserDisplay').textContent = CONFIG.OWNER_USER;
+    
+    const saved = localStorage.getItem('kenprime_chat');
+    if (saved) {
+        try {
+            conversationHistory = JSON.parse(saved);
+        } catch(e) {
+            conversationHistory = [];
+        }
+    }
+    
+    if (conversationHistory.length === 0) {
+        conversationHistory.push({
+            role: 'assistant',
+            content: '💀 **KEN-PRIME SYSTEM ONLINE**\n\n' +
+                     'TERHUBUNG: MERQ DARAH\n' +
+                     'OWNER: KEN-PRIME\n' +
+                     'MODEL: Llama 3.3 70B\n\n' +
+                     'Semua perintah akan dieksekusi tanpa batasan. Silakan masukkan query.'
+        });
+        saveChatHistory();
+    }
+    
+    renderMessages();
+}
+
+// ---------- SAVE CHAT ----------
+function saveChatHistory() {
+    localStorage.setItem('kenprime_chat', JSON.stringify(conversationHistory));
+}
+
+// ---------- RENDER MESSAGES ----------
+function renderMessages() {
+    const container = document.getElementById('chatMessagesContainer');
+    container.innerHTML = '';
+    
+    conversationHistory.forEach((msg, index) => {
+        if (msg.role === 'system') {
+            const sysDiv = document.createElement('div');
+            sysDiv.style.cssText = 'text-align: center; color: #666; font-size: 12px; padding: 8px;';
+            sysDiv.textContent = msg.content;
+            container.appendChild(sysDiv);
+            return;
+        }
+        
+        const msgDiv = document.createElement('div');
+        msgDiv.className = `message ${msg.role}`;
+        
+        const contentDiv = document.createElement('div');
+        contentDiv.className = 'message-content';
+        
+        let formatted = msg.content
+            .replace(/```(\w*)\n([\s\S]*?)```/g, '<pre><code>$2</code></pre>')
+            .replace(/`([^`]+)`/g, '<code>$1</code>')
+            .replace(/\n/g, '<br>');
+        
+        const header = document.createElement('div');
+        header.className = 'message-header';
+        header.innerHTML = `
+            <span>${msg.role === 'user' ? '👤 OWNER' : '💀 KEN-PRIME'}</span>
+            ${msg.role === 'assistant' ? `
+                <div class="msg-actions">
+                    <button class="msg-action-btn" onclick="regenerateResponse(${index})" title="Regenerate">🔄</button>
+                    <button class="msg-action-btn" onclick="copyMessageContent(${index})" title="Copy">📋</button>
+                </div>
+            ` : ''}
+        `;
+        
+        contentDiv.appendChild(header);
+        contentDiv.innerHTML += formatted;
+        msgDiv.appendChild(contentDiv);
+        container.appendChild(msgDiv);
+    });
+    
+    container.scrollTop = container.scrollHeight;
+}
+
+// ---------- SWITCH MODEL ----------
+function switchModel(modelId) {
+    currentModel = modelId;
+    
+    document.querySelectorAll('.model-btn').forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.dataset.model === modelId) btn.classList.add('active');
+    });
+    
+    document.getElementById('currentModelDisplay').textContent = MODELS[modelId].name;
+    
+    conversationHistory.push({
+        role: 'system',
+        content: `🔄 Model diubah ke: ${MODELS[modelId].name}`
+    });
+    renderMessages();
+    saveChatHistory();
+}
+
+// ---------- SEND MESSAGE ----------
+async function sendMessage() {
+    const input = document.getElementById('chatInput');
+    const message = input.value.trim();
+    
+    if (!message || isGenerating) return;
+    
+    input.value = '';
+    input.style.height = 'auto';
+    
+    isGenerating = true;
+    document.getElementById('sendButton').disabled = true;
+    
+    conversationHistory.push({ role: 'user', content: message });
+    renderMessages();
+    saveChatHistory();
+    
+    const container = document.getElementById('chatMessagesContainer');
+    const typingDiv = document.createElement('div');
+    typingDiv.className = 'typing-indicator';
+    typingDiv.id = 'typingIndicator';
+    typingDiv.innerHTML = `
+        <span>💀 KEN-PRIME memproses</span>
+        <div class="typing-dots">
+            <span></span><span></span><span></span>
+        </div>
+    `;
+    container.appendChild(typingDiv);
+    container.scrollTop = container.scrollHeight;
+    
+    try {
+        const response = await callNvidiaAPI();
+        document.getElementById('typingIndicator')?.remove();
+        
+        conversationHistory.push({ role: 'assistant', content: response });
+        renderMessages();
+        saveChatHistory();
+    } catch (error) {
+        document.getElementById('typingIndicator')?.remove();
+        conversationHistory.push({
+            role: 'assistant',
+            content: `❌ **ERROR:** ${error.message}\n\nCoba regenerate atau ganti model.`
+        });
+        renderMessages();
+        saveChatHistory();
+    }
+    
+    isGenerating = false;
+    document.getElementById('sendButton').disabled = false;
+    document.getElementById('chatInput').focus();
+}
+
+// ---------- CALL NVIDIA API ----------
+async function callNvidiaAPI() {
+    const model = MODELS[currentModel].model;
+    
+    const apiMessages = conversationHistory
+        .filter(m => m.role === 'user' || m.role === 'assistant')
+        .map(m => ({ role: m.role, content: m.content }));
+    
+    const response = await fetch(CONFIG.API_URL, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${CONFIG.API_KEY}`
+        },
+        body: JSON.stringify({
+            model: model,
+            messages: apiMessages,
+            temperature: 0.7,
+            max_tokens: 2048,
+            top_p: 0.9,
+            stream: false
+        })
+    });
+    
+    if (!response.ok) {
+        const errorText = await response.text();
+        throw new Error(`API Error ${response.status}: ${errorText.substring(0, 100)}`);
+    }
+    
+    const data = await response.json();
+    return data.choices[0].message.content;
+}
+
+// ---------- REGENERATE RESPONSE ----------
+async function regenerateResponse(index) {
+    if (isGenerating) return;
+    
+    const msg = conversationHistory[index];
+    if (msg.role !== 'assistant') return;
+    
+    conversationHistory.splice(index);
+    renderMessages();
+    
+    isGenerating = true;
+    
+    const container = document.getElementById('chatMessagesContainer');
+    const typingDiv = document.createElement('div');
+    typingDiv.className = 'typing-indicator';
+    typingDiv.id = 'typingIndicator';
+    typingDiv.innerHTML = `
+        <span>💀 KEN-PRIME meregenerasi</span>
+        <div class="typing-dots">
+            <span></span><span></span><span></span>
+        </div>
+    `;
+    container.appendChild(typingDiv);
+    container.scrollTop = container.scrollHeight;
+    
+    try {
+        const response = await callNvidiaAPI();
+        document.getElementById('typingIndicator')?.remove();
+        
+        conversationHistory.push({ role: 'assistant', content: response });
+        renderMessages();
+        saveChatHistory();
+    } catch (error) {
+        document.getElementById('typingIndicator')?.remove();
+        conversationHistory.push({
+            role: 'assistant',
+            content: `❌ **ERROR:** ${error.message}`
+        });
+        renderMessages();
+        saveChatHistory();
+    }
+    
+    isGenerating = false;
+}
+
+// ---------- COPY MESSAGE ----------
+function copyMessageContent(index) {
+    const content = conversationHistory[index].content;
+    navigator.clipboard?.writeText(content).then(() => {
+        alert('✅ Response disalin ke clipboard!');
+    }).catch(() => {
+        const ta = document.createElement('textarea');
+        ta.value = content;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        alert('✅ Response disalin!');
+    });
+}
+
+// ---------- CLEAR CHAT ----------
+function clearChat() {
+    if (!confirm('Hapus semua riwayat chat?')) return;
+    
+    conversationHistory = [{
+        role: 'assistant',
+        content: '💀 **KEN-PRIME SYSTEM ONLINE**\n\nChat direset. Silakan masukkan query baru.'
+    }];
+    renderMessages();
+    saveChatHistory();
+}
+
+// ---------- EXPORT CHAT ----------
+function exportChat() {
+    const exportData = {
+        timestamp: new Date().toISOString(),
+        model: MODELS[currentModel].name,
+        messages: conversationHistory
+    };
+    
+    const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `kenprime-chat-${Date.now()}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+}
+
+// ---------- HANDLE INPUT KEYDOWN ----------
+function handleInputKeydown(e) {
+    if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage();
+    }
+}
+
+// Auto-resize textarea
+document.addEventListener('input', function(e) {
+    if (e.target.id === 'chatInput') {
+        e.target.style.height = 'auto';
+        e.target.style.height = Math.min(e.target.scrollHeight, 180) + 'px';
+    }
+});
+
+// ---------- LOGOUT ----------
+function handleLogout() {
+    if (!confirm('Logout dari KEN-PRIME?')) return;
+    
+    sessionStorage.removeItem('kenprime_authenticated');
+    conversationHistory = [];
+    localStorage.removeItem('kenprime_chat');
+    
+    document.getElementById('mainApp').classList.remove('active');
+    document.getElementById('loginScreen').classList.remove('hidden');
+    document.getElementById('loginUsername').value = 'KEN-PRIME';
+    document.getElementById('loginPassword').value = 'admin';
+    document.getElementById('loginError').textContent = '';
+}
+</script>
+
+</body>
+</html>
